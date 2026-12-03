@@ -2,7 +2,7 @@
   "use strict";
 
   const FALLBACK_CATEGORIES = [
-    { name: "Politics", slug: "politics", description: "National governance, federalism, legislative debates and executive policy from Abuja and state capitals." },
+    { name: "Politics", slug: "politics", description: "National governance, federalism, legislative debates and executive policy across Nigeria." },
     { name: "Business", slug: "business", description: "Markets, monetary policy, energy infrastructure, trade corridors and West African enterprise." },
     { name: "Security", slug: "security", description: "Defence strategy, Sahel stability, border governance and community resilience reporting." },
     { name: "Africa", slug: "africa", description: "Continental diplomacy, AfCFTA integration, elections and regional power shifts." },
@@ -19,7 +19,7 @@
       id: "abuja-fiscal-federalism-accord",
       title: "Abuja Unveils New Revenue-Sharing Compact as Northern Governors Press for Infrastructure Parity",
       standfirst: "A joint federal-state technical committee proposes tying subnational fiscal transfers to power-grid and agricultural corridor targets across the 19 northern states.",
-      category: "Politics", author: "Zainab Musa-Bello", authorRole: "Abuja Bureau Chief",
+      category: "Politics", author: "Zainab Musa-Bello", authorRole: "Political Correspondent",
       date: "December 3, 2026", timestamp: "22 mins ago", readTime: "6 min read", breaking: true, placement: "lead",
       image: "https://images.unsplash.com/photo-1659666348721-f0e372d043d8?auto=format&fit=crop&w=1400&q=80",
       imageCaption: "Government ministries in Abuja following the conclusion of the National Economic Council technical session.",
@@ -110,7 +110,7 @@
       category: "AE Originals", author: "Salisu Lawal", authorRole: "Senior Investigative Reporter",
       date: "November 28, 2026", timestamp: "Investigation", readTime: "9 min read", breaking: false, placement: "original-side",
       image: "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=1200&q=80",
-      imageCaption: "Auditing multi-year public procurement schedules at the AE investigative desk in Abuja.",
+      imageCaption: "Auditing multi-year public procurement schedules at the AE investigative desk.",
       quote: "",
       content: [
         "BAUCHI — On paper, the maternal health ward in Alkaleri was certified complete and fully equipped three winters ago. On the ground, only waist-high weeds mark the plot.",
@@ -463,7 +463,7 @@
             <div class="follow-ae-copy">
               <span class="kicker">Official Newsroom Channels</span>
               <h2 id="follow-ae-heading">Follow AE</h2>
-              <p>Stay connected with Arewa Edition for breaking dispatches from Abuja and Lagos, live policy coverage, and visual reporting across Africa.</p>
+              <p>Stay connected with Arewa Edition for breaking dispatches, live policy coverage, and visual reporting across Nigeria, Africa and international affairs.</p>
             </div>
             <div class="follow-ae-cards">
               <a href="https://x.com/arewaeditionx" target="_blank" rel="noopener noreferrer" class="follow-card" aria-label="Follow AE on X (@arewaeditionx)">
@@ -658,7 +658,6 @@
     const pathname = window.location.pathname.replace(/\/+$/, "");
     els.mobileDrawer.classList.remove("open");
 
-    // Support direct /admin and /unsubscribe paths via Netlify rewrite
     if (!rawHash && pathname.endsWith("/admin")) {
       await mountAdminRoute();
       return;
@@ -670,7 +669,6 @@
       return;
     }
 
-    // Normalize path cleanly when leaving /admin or /unsubscribe via hash links
     if (rawHash && window.location.protocol !== "file:" && (pathname.endsWith("/admin") || pathname.endsWith("/unsubscribe"))) {
       window.history.replaceState(null, "", "/" + rawHash);
     }
