@@ -1,0 +1,669 @@
+(function () {
+  "use strict";
+
+  const CATEGORIES = [
+    { name: "Politics", slug: "politics", description: "National governance, federalism, legislative debates and executive policy from Abuja and state capitals." },
+    { name: "Business", slug: "business", description: "Markets, monetary policy, energy infrastructure, trade corridors and West African enterprise." },
+    { name: "Security", slug: "security", description: "Defence strategy, Sahel stability, border governance and community resilience reporting." },
+    { name: "Africa", slug: "africa", description: "Continental diplomacy, AfCFTA integration, elections and regional power shifts." },
+    { name: "World", slug: "world", description: "Geopolitics, multilateral institutions and global economic trends shaping Africa's position." },
+    { name: "Analysis", slug: "analysis", description: "Data-driven briefings and structural reporting behind the week's major policy shifts." },
+    { name: "Opinion", slug: "opinion", description: "Informed commentary, essays and guest columns from economists, jurists and public thinkers." },
+    { name: "Features", slug: "features", description: "Narrative dispatches on society, cities, agriculture, architecture and culture." },
+    { name: "AE Originals", slug: "ae-originals", description: "Flagship investigative journalism and long-form special reports commissioned by the AE newsroom." },
+    { name: "Sports", slug: "sports", description: "Nigerian football, continental tournaments, athletics and the business of African sport." }
+  ];
+
+  function buildFallbackPlate(category) {
+    const label = String(category || "AE").toUpperCase();
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><rect width="800" height="500" fill="#F2ECE0"/><rect x="24" y="24" width="752" height="452" fill="none" stroke="#0E341F" stroke-width="2"/><text x="400" y="235" text-anchor="middle" font-family="Georgia,serif" font-size="56" fill="#0E341F">AE</text><text x="400" y="278" text-anchor="middle" font-family="sans-serif" font-size="16" letter-spacing="4" fill="#536B5E">${label} · AREWA EDITION</text></svg>`;
+    return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+  }
+
+  const ARTICLES = [
+    {
+      id: "abuja-fiscal-federalism-accord",
+      title: "Abuja Unveils New Revenue-Sharing Compact as Northern Governors Press for Infrastructure Parity",
+      standfirst: "A joint federal-state technical committee proposes tying subnational fiscal transfers to power-grid and agricultural corridor targets across the 19 northern states.",
+      category: "Politics",
+      author: "Zainab Musa-Bello",
+      authorRole: "Abuja Bureau Chief",
+      date: "December 3, 2026",
+      timestamp: "22 mins ago",
+      readTime: "6 min read",
+      breaking: true,
+      placement: "lead",
+      image: "https://images.unsplash.com/photo-1659666348721-f0e372d043d8?auto=format&fit=crop&w=1400&q=80",
+      imageCaption: "Government ministries in Abuja following the conclusion of the National Economic Council technical session.",
+      quote: "Fiscal devolution without verifiable corridor infrastructure only reproduces old regional bottlenecks under new budget lines.",
+      content: [
+        "ABUJA — Federal finance officials and state governors have agreed to place a restructured revenue-allocation framework before the National Assembly early next quarter, marking the most consequential debate on Nigerian fiscal federalism in more than a decade.",
+        "Under the draft compact reviewed by Arewa Edition, an expanded share of non-oil statutory inflows would be ring-fenced for cross-state rail spurs, grain storage hubs, and high-voltage transmission lines linking Kaduna, Kano, Bauchi and the Middle Belt to southern ports.",
+        "Proponents argue that Nigeria's existing distribution formula rewards short-term recurrent consumption while leaving northern industrial zones stranded by high logistics and diesel costs.",
+        "Economic advisers briefed on the talks said independent quarterly audits would accompany any new capital window, with state assemblies required to publish procurement schedules prior to tranche releases."
+      ]
+    },
+    {
+      id: "kano-solar-corridor-grid",
+      title: "Kano and Jigawa Industrial Parks Turn to Captive Solar Grids as Textile Mills Attempt Revival",
+      standfirst: "Private energy developers are commissioning 180 megawatts of hybrid solar capacity to cut manufacturing power costs across northern Nigeria's commercial belt.",
+      category: "Business",
+      author: "Ibrahim Danjuma",
+      authorRole: "Business & Energy Correspondent",
+      date: "December 3, 2026",
+      timestamp: "1 hr ago",
+      readTime: "5 min read",
+      breaking: true,
+      placement: "secondary",
+      image: "https://images.unsplash.com/photo-1509390559807-3144e7d29097?auto=format&fit=crop&w=1200&q=80",
+      imageCaption: "Utility-scale photovoltaic arrays supplying embedded industrial power across northern Nigeria.",
+      quote: "Reliable daytime kilovolts are doing more for textile competitiveness than three decades of import tariffs.",
+      content: [
+        "KANO — Inside the Sharada industrial layout, diesel generators that once ran sixteen hours a day are quietly falling silent as factory owners switch onto dedicated solar-plus-battery microgrids.",
+        "Over the past eighteen months, a consortium of Nigerian infrastructure funds and regional banks has financed 180 megawatts of embedded clean generation across Kano and neighbouring Jigawa State.",
+        "Factory floor utilisation in Sharada and Challawa has risen to its highest level since 2019."
+      ]
+    },
+    {
+      id: "lake-chad-joint-intelligence-doctrine",
+      title: "West African Defence Chiefs Adopt Unified Border-Sensor Doctrine for the Lake Chad Basin",
+      standfirst: "Nigeria, Chad and Cameroon expand shared aerial reconnaissance and community early-warning desks along key rural trade routes.",
+      category: "Security",
+      author: "Chukwuemeka Okafor",
+      authorRole: "Defence & Security Editor",
+      date: "December 3, 2026",
+      timestamp: "2 hrs ago",
+      readTime: "5 min read",
+      breaking: true,
+      placement: "secondary",
+      image: "https://images.unsplash.com/photo-1525534240745-6b6f65e8a25f?auto=format&fit=crop&w=1200&q=80",
+      imageCaption: "Regional flags outside the multilateral security secretariat ahead of the joint Lake Chad briefing.",
+      quote: "Border security fails when intelligence stops at colonial lines drawn across shared markets and waterways.",
+      content: [
+        "N'DJAMENA / MAIDUGURI — Senior military planners from the Lake Chad Basin have ratified a revised joint operating protocol aimed at closing intelligence gaps along rural market corridors and seasonal livestock routes.",
+        "The doctrine pairs persistent aerial surveillance with civil-military liaison officers stationed alongside traditional market associations in Borno, Yobe and northern Cameroon."
+      ]
+    },
+    {
+      id: "lagos-lekki-afcfta-maritime-shift",
+      title: "Deep-Sea Port Volumes in Lagos Signal Subtle Reordering of West African Maritime Trade",
+      standfirst: "Transshipment growth and automated customs clearance are trimming vessel turnaround times, though hinterland road bottlenecks persist.",
+      category: "Africa",
+      author: "Amina Sani-Kano",
+      authorRole: "West Africa Correspondent",
+      date: "December 2, 2026",
+      timestamp: "4 hrs ago",
+      readTime: "6 min read",
+      breaking: false,
+      placement: "secondary",
+      image: "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1200&q=80",
+      imageCaption: "Container gantries operating along the Gulf of Guinea maritime corridor.",
+      content: [
+        "LAGOS — Container throughput across Nigeria's deep-water terminals has climbed steadily this year, driven by larger mainline vessels calling directly.",
+        "Under the AfCFTA guided trade framework, exporters of processed cocoa, ceramics and petrochemicals are testing direct coastal feeder routes toward Tema, Abidjan and Douala."
+      ]
+    },
+    {
+      id: "g20-sovereign-debt-africa-caucus",
+      title: "African Finance Ministers Demand Faster Sovereign Debt Workouts Ahead of Global Spring Talks",
+      standfirst: "Represented through a unified AU technical bloc, debtor nations push private bondholders and bilateral lenders for transparent comparability.",
+      category: "World",
+      author: "Tunde Adeyemi",
+      authorRole: "International Affairs Correspondent",
+      date: "December 2, 2026",
+      timestamp: "5 hrs ago",
+      readTime: "5 min read",
+      breaking: false,
+      placement: "latest",
+      image: "https://images.unsplash.com/photo-1522083165195-3424ed129620?auto=format&fit=crop&w=1200&q=80",
+      imageCaption: "Financial district towers where sovereign bondholder negotiations increasingly intersect with African fiscal reform.",
+      content: [
+        "LONDON — Finance ministers representing the African Union's permanent G20 seat have circulated a joint memorandum urging overhaul of the Common Framework for sovereign debt restructuring.",
+        "Markets punish uncertainty far longer than they punish restructuring, analysts advising the caucus noted."
+      ]
+    },
+    {
+      id: "kafanchan-water-governance-original",
+      title: "The Dry Season Bargain: How Rural Communities Are Rebuilding Northern Nigeria's Irrigation Commons",
+      standfirst: "An AE Originals investigation across Kaduna, Sokoto and Kebbi reveals how farmer-managed water councils are outperforming stalled state dam contracts.",
+      category: "AE Originals",
+      author: "Hadiza Abdullahi & Yusuf Garba",
+      authorRole: "AE Investigative Desk",
+      date: "December 1, 2026",
+      timestamp: "Special Report",
+      readTime: "11 min read",
+      breaking: false,
+      placement: "original-lead",
+      image: "https://images.unsplash.com/photo-1609412058473-c199497c3c5d?auto=format&fit=crop&w=1400&q=80",
+      imageCaption: "Terraced dry-season irrigation channels engineered and maintained by cooperative farming associations.",
+      quote: "When the concrete canal cracked ten years ago, the village stopped waiting for a contractor and wrote its own water charter.",
+      content: [
+        "SOKOTO / KEBBI — Before dawn along the Rima floodplain, water bailiffs elected by local rice and onion cooperatives open wooden sluice gates according to a ledger updated every market day.",
+        "Across four northern states examined by Arewa Edition over three months, hundreds of small-scale irrigation schemes left dormant by decades of underfunded river-basin authorities are quietly returning to life.",
+        "Satellite imagery and harvest records show dry-season yields rising by up to 40 per cent in districts that paired solar water pumps with shared canal maintenance levies."
+      ]
+    },
+    {
+      id: "ghost-tenders-procurement-original",
+      title: "Inside the Shadow Tenders: Tracking Abandoned Rural Clinic Contracts Across Six States",
+      standfirst: "Public procurement filings and on-the-ground visits uncover how shell sub-contractors drained primary healthcare budgets meant for border districts.",
+      category: "AE Originals",
+      author: "Salisu Lawal",
+      authorRole: "Senior Investigative Reporter",
+      date: "November 28, 2026",
+      timestamp: "Investigation",
+      readTime: "9 min read",
+      breaking: false,
+      placement: "original-side",
+      image: "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=1200&q=80",
+      imageCaption: "Auditing multi-year public procurement schedules at the AE investigative desk in Abuja.",
+      content: [
+        "BAUCHI — On paper, the maternal health ward in Alkaleri was certified complete and fully equipped three winters ago. On the ground, only waist-high weeds mark the plot.",
+        "Using state open-contracting portals, Arewa Edition traced fourteen similar clinic allocations awarded between 2021 and 2024."
+      ]
+    },
+    {
+      id: "zaria-rail-memory-original",
+      title: "Steel Across the Savannah: What Remains of Northern Nigeria's Century-Old Railway Towns",
+      standfirst: "A visual and oral history from Zaria to Nguru tracing how the decline of freight rail reshaped urban life, architecture and commerce.",
+      category: "AE Originals",
+      author: "Maryam Bello-Umar",
+      authorRole: "Culture & Longform Editor",
+      date: "November 25, 2026",
+      timestamp: "Documentary Essay",
+      readTime: "10 min read",
+      breaking: false,
+      placement: "original-side",
+      image: "https://images.unsplash.com/photo-1640475167310-9112316627fa?auto=format&fit=crop&w=1200&q=80",
+      imageCaption: "Urban density and transport arteries reshaping Nigeria's historic commercial corridors.",
+      content: [
+        "ZARIA — Every Tuesday morning, retired stationmaster Mallam Haruna still walks past the limestone goods shed where groundnut pyramids once waited for southbound locomotives.",
+        "As new standard-gauge corridors slowly inch northward, residents along the old track ask whether modern infrastructure will reconnect forgotten secondary towns."
+      ]
+    },
+    {
+      id: "naira-liquidity-analysis",
+      title: "Why Tighter Monetary Policy Alone Cannot Tame Nigeria's Food Inflation",
+      standfirst: "Central Bank rate hikes have steadied portfolio inflows, yet transport fuel, storage losses and rural insecurity still dictate household prices.",
+      category: "Analysis",
+      author: "Dr. Ngozi Okonkwo-Raji",
+      authorRole: "Chief Economics Analyst",
+      date: "December 2, 2026",
+      timestamp: "6 hrs ago",
+      readTime: "7 min read",
+      breaking: false,
+      placement: "latest",
+      image: "https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1200&q=80",
+      imageCaption: "Freight logistics and import-cost pass-through remain decisive drivers of domestic consumer inflation.",
+      content: [
+        "ABUJA — When food accounts for more than half of the average household consumption basket, interest-rate tightening operates with a blunt and delayed edge.",
+        "Bridging the gap requires rural road rehabilitation, post-harvest cold storage, and predictable agricultural input credit."
+      ]
+    },
+    {
+      id: "opinion-northern-universities-reform",
+      title: "Northern Nigeria's Universities Need Technical Autonomy, Not Another Funding Committee",
+      standfirst: "Restoring research excellence requires empowering vice-chancellors and state polytechnics to partner directly with regional industry.",
+      category: "Opinion",
+      author: "Prof. Bashir Alkali",
+      authorRole: "Guest Columnist",
+      date: "December 1, 2026",
+      timestamp: "1 day ago",
+      readTime: "5 min read",
+      breaking: false,
+      placement: "latest",
+      image: "https://images.unsplash.com/photo-1592066575517-58df903152f2?auto=format&fit=crop&w=1200&q=80",
+      imageCaption: "Higher education campuses across Nigeria face mounting pressure to align curricula with industrial demand.",
+      content: [
+        "ZARIA — Without multi-year endowment autonomy and direct links to agro-industrial and energy employers, even newly painted lecture halls produce graduates trained for an economy that no longer exists."
+      ]
+    },
+    {
+      id: "lagos-urban-architecture-feature",
+      title: "Designing for Heat and Density: A New Generation of Nigerian Architects Reclaims Courtyard Urbanism",
+      standfirst: "From Abuja to Lagos Island, studios are replacing glass curtain walls with laterite brick, shaded colonnades and passive ventilation.",
+      category: "Features",
+      author: "Folake Williams",
+      authorRole: "Architecture & Cities Writer",
+      date: "November 30, 2026",
+      timestamp: "2 days ago",
+      readTime: "6 min read",
+      breaking: false,
+      placement: "latest",
+      image: "https://images.unsplash.com/photo-1785094165691-643aa8db87ca?auto=format&fit=crop&w=1200&q=80",
+      imageCaption: "High-density districts in Lagos where contemporary builders are revisiting climate-responsive materials.",
+      content: [
+        "LAGOS — A younger cohort of architects trained in Zaria, Akure and London is turning back to deep overhangs, perforated screens and compressed earth blocks that slash cooling loads by up to 45 per cent."
+      ]
+    },
+    {
+      id: "super-eagles-caf-tactical-review",
+      title: "Inside the Tactical Rebuild: How Home-Based Midfielders Are Reshaping Nigeria's Continental Campaign",
+      standfirst: "Ahead of decisive continental fixtures, coaching staff are blending European-based forwards with disciplined NPFL ball-winners.",
+      category: "Sports",
+      author: "Kelechi Nwosu",
+      authorRole: "Sports Correspondent",
+      date: "December 2, 2026",
+      timestamp: "8 hrs ago",
+      readTime: "4 min read",
+      breaking: false,
+      placement: "latest",
+      image: "https://images.unsplash.com/photo-1582788531956-e0556b4390e5?auto=format&fit=crop&w=1200&q=80",
+      imageCaption: "Floodlit pitch preparations ahead of international qualifiers.",
+      content: [
+        "UYO — By pairing two tireless domestic-league holding midfielders behind agile wide forwards, Nigeria has regained compact defensive transitions in humid afternoon away fixtures."
+      ]
+    }
+  ];
+
+  const state = { activeFilter: "All", tickerIndex: 0, tickerTimer: null };
+  const els = {
+    main: document.getElementById("main-content"),
+    primaryNavList: document.getElementById("primary-nav-list"),
+    mobileNavList: document.getElementById("mobile-nav-list"),
+    mobileDrawer: document.getElementById("mobile-drawer"),
+    mobileMenuToggle: document.getElementById("mobile-menu-toggle"),
+    mobileMenuClose: document.getElementById("mobile-menu-close"),
+    tickerTrack: document.getElementById("breaking-ticker-track"),
+    tickerPrev: document.getElementById("ticker-prev"),
+    tickerNext: document.getElementById("ticker-next"),
+    searchModal: document.getElementById("search-modal"),
+    searchInput: document.getElementById("search-input"),
+    searchStatus: document.getElementById("search-status"),
+    searchResults: document.getElementById("search-results"),
+    openSearchBtn: document.getElementById("open-search-btn"),
+    closeSearchBtn: document.getElementById("close-search-btn"),
+    searchBackdrop: document.getElementById("search-backdrop"),
+    newsletterForm: document.getElementById("newsletter-form"),
+    newsletterEmail: document.getElementById("newsletter-email"),
+    newsletterFeedback: document.getElementById("newsletter-feedback")
+  };
+
+  function escapeHtml(str) {
+    return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function getCategorySlug(name) {
+    const found = CATEGORIES.find((c) => c.name.toLowerCase() === name.toLowerCase());
+    return found ? found.slug : name.toLowerCase().replace(/\s+/g, "-");
+  }
+
+  function attachImageFallbacks(root = document) {
+    root.querySelectorAll("img[data-fallback-cat]").forEach((img) => {
+      img.addEventListener("error", function () {
+        if (this.dataset.fallbackApplied) return;
+        this.dataset.fallbackApplied = "true";
+        this.src = buildFallbackPlate(this.dataset.fallbackCat);
+      }, { once: true });
+    });
+  }
+
+  function renderStoryCard(article) {
+    const catSlug = getCategorySlug(article.category);
+    return `
+      <article class="story-card">
+        <a href="#/article/${escapeHtml(article.id)}" class="image-frame">
+          <img src="${escapeHtml(article.image)}" alt="${escapeHtml(article.title)}" loading="lazy" data-fallback-cat="${escapeHtml(article.category)}" />
+        </a>
+        <div><a href="#/category/${escapeHtml(catSlug)}" class="kicker ${article.breaking ? "kicker--breaking" : ""}">${article.breaking ? "Breaking · " : ""}${escapeHtml(article.category)}</a></div>
+        <a href="#/article/${escapeHtml(article.id)}"><h3 class="card-headline">${escapeHtml(article.title)}</h3></a>
+        <p class="card-summary">${escapeHtml(article.standfirst)}</p>
+        <div class="story-meta"><span>${escapeHtml(article.author)}</span><span>·</span><span>${escapeHtml(article.date)}</span><span>·</span><span>${escapeHtml(article.readTime)}</span></div>
+      </article>
+    `;
+  }
+
+  function renderNavigation(activeSlug = "") {
+    els.primaryNavList.innerHTML = [
+      `<li><a href="#/" class="nav-link ${activeSlug === "" ? "active" : ""}">Home</a></li>`,
+      ...CATEGORIES.map((cat) => `<li><a href="#/category/${escapeHtml(cat.slug)}" class="nav-link ${activeSlug === cat.slug ? "active" : ""}">${escapeHtml(cat.name)}</a></li>`)
+    ].join("");
+
+    els.mobileNavList.innerHTML = [
+      `<li><a href="#/">Home</a></li>`,
+      ...CATEGORIES.map((cat) => `<li><a href="#/category/${escapeHtml(cat.slug)}">${escapeHtml(cat.name)}</a></li>`),
+      `<li><a href="#newsletter-section">The Arewa Briefing</a></li>`
+    ].join("");
+  }
+
+  function initBreakingTicker() {
+    const items = ARTICLES.filter((a) => a.breaking);
+    els.tickerTrack.innerHTML = items.map((s, i) => `
+      <a href="#/article/${escapeHtml(s.id)}" class="ticker-item ${i === 0 ? "active" : ""}">
+        <span class="ticker-time">${escapeHtml(s.timestamp)}</span>
+        <span class="ticker-headline">${escapeHtml(s.title)}</span>
+      </a>
+    `).join("");
+
+    function showTicker(next) {
+      const nodes = els.tickerTrack.querySelectorAll(".ticker-item");
+      if (!nodes.length) return;
+      nodes[state.tickerIndex].classList.remove("active");
+      state.tickerIndex = (next + nodes.length) % nodes.length;
+      nodes[state.tickerIndex].classList.add("active");
+    }
+
+    function reset() {
+      clearInterval(state.tickerTimer);
+      state.tickerTimer = setInterval(() => showTicker(state.tickerIndex + 1), 5500);
+    }
+
+    els.tickerPrev.addEventListener("click", () => { showTicker(state.tickerIndex - 1); reset(); });
+    els.tickerNext.addEventListener("click", () => { showTicker(state.tickerIndex + 1); reset(); });
+    reset();
+  }
+
+  function renderHomePage() {
+    document.title = "AE | Arewa Edition — Independent Journalism on Nigeria, Africa & World Affairs";
+    renderNavigation("");
+    const leadStory = ARTICLES[0];
+    const secondaryStories = ARTICLES.slice(1, 4);
+    const originalsLead = ARTICLES.find((a) => a.placement === "original-lead");
+    const originalsSide = ARTICLES.filter((a) => a.category === "AE Originals" && a.id !== originalsLead.id);
+    const analysisOpinion = ARTICLES.filter((a) => ["Analysis", "Opinion", "World", "Sports"].includes(a.category)).slice(0, 4);
+
+    els.main.innerHTML = `
+      <section class="hero-broadsheet">
+        <div class="container hero-grid">
+          <article class="lead-story">
+            <a href="#/article/${escapeHtml(leadStory.id)}" class="image-frame"><img src="${escapeHtml(leadStory.image)}" alt="${escapeHtml(leadStory.title)}" data-fallback-cat="${escapeHtml(leadStory.category)}" /></a>
+            <div class="story-kicker-row"><a href="#/category/${escapeHtml(getCategorySlug(leadStory.category))}" class="kicker kicker--breaking">Breaking · ${escapeHtml(leadStory.category)}</a></div>
+            <a href="#/article/${escapeHtml(leadStory.id)}"><h1 class="lead-headline">${escapeHtml(leadStory.title)}</h1></a>
+            <p class="lead-summary">${escapeHtml(leadStory.standfirst)}</p>
+            <div class="story-meta"><strong>${escapeHtml(leadStory.author)}</strong><span>·</span><span>${escapeHtml(leadStory.authorRole)}</span><span>·</span><span>${escapeHtml(leadStory.date)}</span><span>·</span><span>${escapeHtml(leadStory.readTime)}</span></div>
+          </article>
+          <div class="secondary-column">
+            ${secondaryStories.map((s) => `
+              <article class="secondary-story">
+                <div class="secondary-story-layout">
+                  <div>
+                    <a href="#/category/${escapeHtml(getCategorySlug(s.category))}" class="kicker ${s.breaking ? "kicker--breaking" : ""}">${s.breaking ? "Breaking · " : ""}${escapeHtml(s.category)}</a>
+                    <a href="#/article/${escapeHtml(s.id)}"><h2 class="secondary-headline">${escapeHtml(s.title)}</h2></a>
+                    <p class="secondary-summary">${escapeHtml(s.standfirst)}</p>
+                    <div class="story-meta"><span>${escapeHtml(s.author)}</span><span>·</span><span>${escapeHtml(s.readTime)}</span></div>
+                  </div>
+                  <a href="#/article/${escapeHtml(s.id)}" class="image-frame"><img src="${escapeHtml(s.image)}" alt="${escapeHtml(s.title)}" data-fallback-cat="${escapeHtml(s.category)}" /></a>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        </div>
+      </section>
+
+      <section class="latest-section">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">Latest News</h2>
+            <span class="story-meta" id="latest-count-label"></span>
+          </div>
+          <div class="category-filter-bar" id="home-filter-bar">
+            <button class="filter-pill ${state.activeFilter === "All" ? "active" : ""}" data-filter="All">All Desks</button>
+            ${CATEGORIES.map((c) => `<button class="filter-pill ${state.activeFilter === c.name ? "active" : ""}" data-filter="${escapeHtml(c.name)}">${escapeHtml(c.name)}</button>`).join("")}
+          </div>
+          <div class="stories-grid" id="latest-stories-grid"></div>
+          <div class="filter-desk-cta" id="filter-desk-cta" hidden></div>
+        </div>
+      </section>
+
+      <section class="originals-section">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">AE Originals</h2>
+            <a href="#/category/ae-originals" class="section-link">All Investigations &#8594;</a>
+          </div>
+          <div class="originals-grid">
+            <article class="original-card original-lead">
+              <a href="#/article/${escapeHtml(originalsLead.id)}" class="image-frame"><img src="${escapeHtml(originalsLead.image)}" alt="${escapeHtml(originalsLead.title)}" loading="lazy" data-fallback-cat="AE Originals" /></a>
+              <span class="originals-badge">AE Originals · Flagship Investigation</span>
+              <a href="#/article/${escapeHtml(originalsLead.id)}"><h3 class="original-lead-title">${escapeHtml(originalsLead.title)}</h3></a>
+              <p class="original-summary">${escapeHtml(originalsLead.standfirst)}</p>
+              <div class="story-meta"><span>${escapeHtml(originalsLead.author)}</span><span>·</span><span>${escapeHtml(originalsLead.readTime)}</span></div>
+            </article>
+            <div class="originals-side-list">
+              ${originalsSide.map((item) => `
+                <article class="original-card original-side-card">
+                  <a href="#/article/${escapeHtml(item.id)}" class="image-frame"><img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" data-fallback-cat="AE Originals" /></a>
+                  <div>
+                    <span class="originals-badge">${escapeHtml(item.timestamp)}</span>
+                    <a href="#/article/${escapeHtml(item.id)}"><h3 class="original-side-title">${escapeHtml(item.title)}</h3></a>
+                    <p class="original-summary">${escapeHtml(item.standfirst)}</p>
+                    <div class="story-meta"><span>${escapeHtml(item.author)}</span><span>·</span><span>${escapeHtml(item.readTime)}</span></div>
+                  </div>
+                </article>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="briefings-section">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">Analysis, Opinion &amp; Dispatches</h2>
+            <a href="#/category/analysis" class="section-link">Explore Analysis &#8594;</a>
+          </div>
+          <div class="briefings-grid">
+            ${analysisOpinion.map((s) => `
+              <article class="briefing-item">
+                <a href="#/category/${escapeHtml(getCategorySlug(s.category))}" class="kicker">${escapeHtml(s.category)}</a>
+                <a href="#/article/${escapeHtml(s.id)}"><h3>${escapeHtml(s.title)}</h3></a>
+                <p>${escapeHtml(s.standfirst)}</p>
+                <div class="story-meta"><span>${escapeHtml(s.author)}</span><span>·</span><span>${escapeHtml(s.readTime)}</span></div>
+              </article>
+            `).join("")}
+          </div>
+        </div>
+      </section>
+
+      <section class="follow-ae-section" aria-labelledby="follow-ae-heading">
+        <div class="container">
+          <div class="follow-ae-grid">
+            <div class="follow-ae-copy">
+              <span class="kicker">Official Newsroom Channels</span>
+              <h2 id="follow-ae-heading">Follow AE</h2>
+              <p>Stay connected with Arewa Edition for breaking dispatches from Abuja and Lagos, live policy coverage, and visual reporting across Africa.</p>
+            </div>
+            <div class="follow-ae-cards">
+              <a href="https://x.com/arewaeditionx" target="_blank" rel="noopener noreferrer" class="follow-card" aria-label="Follow AE on X (@arewaeditionx)">
+                <div class="follow-card-top">
+                  <span class="follow-platform">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                    </svg>
+                    <span>X</span>
+                  </span>
+                  <span class="follow-handle">@arewaeditionx</span>
+                </div>
+                <p class="follow-card-desc">Real-time breaking alerts, political threads and economic briefings.</p>
+                <span class="follow-card-cta">Follow on X &#8594;</span>
+              </a>
+
+              <a href="https://www.instagram.com/arewaedition/" target="_blank" rel="noopener noreferrer" class="follow-card" aria-label="Follow AE on Instagram (@arewaedition)">
+                <div class="follow-card-top">
+                  <span class="follow-platform">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                    <span>Instagram</span>
+                  </span>
+                  <span class="follow-handle">@arewaedition</span>
+                </div>
+                <p class="follow-card-desc">Visual journalism, photo essays and highlights from AE Originals.</p>
+                <span class="follow-card-cta">Follow on Instagram &#8594;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+
+    document.getElementById("home-filter-bar").addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-pill");
+      if (!btn) return;
+      state.activeFilter = btn.dataset.filter;
+      document.querySelectorAll(".filter-pill").forEach((p) => p.classList.toggle("active", p.dataset.filter === state.activeFilter));
+      updateFilteredLatestGrid();
+    });
+    updateFilteredLatestGrid();
+    attachImageFallbacks(els.main);
+  }
+
+  function updateFilteredLatestGrid() {
+    const grid = document.getElementById("latest-stories-grid");
+    const label = document.getElementById("latest-count-label");
+    const cta = document.getElementById("filter-desk-cta");
+    if (!grid) return;
+    const filtered = state.activeFilter === "All" ? ARTICLES.slice(1, 7) : ARTICLES.filter((a) => a.category === state.activeFilter);
+    label.textContent = state.activeFilter === "All" ? `Showing ${filtered.length} recent dispatches` : `${filtered.length} ${filtered.length === 1 ? "story" : "stories"} in ${state.activeFilter}`;
+    grid.innerHTML = filtered.map(renderStoryCard).join("");
+    if (state.activeFilter !== "All") {
+      cta.hidden = false;
+      cta.innerHTML = `<span>Browsing <strong>${escapeHtml(state.activeFilter)}</strong></span><a href="#/category/${escapeHtml(getCategorySlug(state.activeFilter))}" class="section-link">Open ${escapeHtml(state.activeFilter)} Desk &#8594;</a>`;
+    } else {
+      cta.hidden = true;
+    }
+    attachImageFallbacks(grid);
+  }
+
+  function renderCategoryPage(slug) {
+    const cat = CATEGORIES.find((c) => c.slug === slug);
+    if (!cat) return renderHomePage();
+    document.title = `${cat.name} — AE | Arewa Edition`;
+    renderNavigation(cat.slug);
+    const stories = ARTICLES.filter((a) => a.category === cat.name);
+    els.main.innerHTML = `
+      <div class="container desk-page-body">
+        <header class="desk-header">
+          <nav class="breadcrumb"><a href="#/">Home</a><span>/</span><span>${escapeHtml(cat.name)}</span></nav>
+          <h1 class="desk-title">${escapeHtml(cat.name)}</h1>
+          <p class="desk-description">${escapeHtml(cat.description)}</p>
+        </header>
+        <div class="stories-grid">${stories.map(renderStoryCard).join("")}</div>
+      </div>
+    `;
+    attachImageFallbacks(els.main);
+  }
+
+  function renderArticlePage(articleId) {
+    const article = ARTICLES.find((a) => a.id === articleId);
+    if (!article) return renderHomePage();
+    const catSlug = getCategorySlug(article.category);
+    document.title = `${article.title} — AE | Arewa Edition`;
+    renderNavigation(catSlug);
+    const related = ARTICLES.filter((a) => a.id !== article.id).slice(0, 3);
+    const bodyHtml = article.content.map((p, i) => `<p>${escapeHtml(p)}</p>${i === 0 && article.quote ? `<blockquote class="article-quote">“${escapeHtml(article.quote)}”</blockquote>` : ""}`).join("");
+
+    els.main.innerHTML = `
+      <article class="article-page">
+        <div class="container">
+          <div class="article-container">
+            <header class="article-header">
+              <nav class="breadcrumb"><a href="#/">Home</a><span>/</span><a href="#/category/${escapeHtml(catSlug)}">${escapeHtml(article.category)}</a></nav>
+              <a href="#/category/${escapeHtml(catSlug)}" class="kicker ${article.breaking ? "kicker--breaking" : ""}">${article.breaking ? "Breaking · " : ""}${escapeHtml(article.category)}</a>
+              <h1 class="article-headline">${escapeHtml(article.title)}</h1>
+              <p class="article-standfirst">${escapeHtml(article.standfirst)}</p>
+              <div class="article-byline-bar">
+                <div class="byline-author">
+                  <strong>By ${escapeHtml(article.author)}</strong>
+                  <span>${escapeHtml(article.authorRole)} · Published ${escapeHtml(article.date)} · ${escapeHtml(article.readTime)}</span>
+                </div>
+                <button type="button" class="article-share-btn" id="copy-story-link">Copy Link</button>
+              </div>
+            </header>
+            <figure class="article-figure">
+              <div class="image-frame"><img src="${escapeHtml(article.image)}" alt="${escapeHtml(article.title)}" data-fallback-cat="${escapeHtml(article.category)}" /></div>
+              <figcaption class="article-caption">${escapeHtml(article.imageCaption)}</figcaption>
+            </figure>
+            <div class="article-body">${bodyHtml}</div>
+          </div>
+          <section class="related-stories">
+            <div class="section-header"><h2 class="section-title">More from Arewa Edition</h2><a href="#/" class="section-link">&#8592; Front Page</a></div>
+            <div class="stories-grid">${related.map(renderStoryCard).join("")}</div>
+          </section>
+        </div>
+      </article>
+    `;
+    document.getElementById("copy-story-link").addEventListener("click", function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(window.location.href).catch(() => {});
+      this.textContent = "Link Copied";
+      setTimeout(() => (this.textContent = "Copy Link"), 2000);
+    });
+    attachImageFallbacks(els.main);
+  }
+
+  function renderEditorialInfoPage(type) {
+    renderNavigation("");
+    const isAbout = type === "about";
+    els.main.innerHTML = `
+      <section class="editorial-info-page">
+        <div class="container"><div class="article-container">
+          <nav class="breadcrumb"><a href="#/">Home</a><span>/</span><span>${isAbout ? "About" : "Editorial Standards"}</span></nav>
+          <span class="kicker">Newsroom Charter</span>
+          <h1>${isAbout ? "About AE (Arewa Edition)" : "Editorial Standards & Independence"}</h1>
+          <div class="article-body">
+            <p>${isAbout ? "AE (Arewa Edition) is an independent digital newsroom reporting on Nigerian governance, northern political economy, West African regional security, continental trade, and international affairs." : "Arewa Edition operates under strict editorial independence. Our reporting is governed by primary-source verification, documentary corroboration, and transparent corrections."}</p>
+          </div>
+        </div></div>
+      </section>
+    `;
+  }
+
+  function handleRoute() {
+    const hash = window.location.hash || "#/";
+    els.mobileDrawer.classList.remove("open");
+    if (hash === "#newsletter-section") {
+      renderHomePage();
+      document.getElementById("newsletter-section").scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+    const path = hash.replace(/^#/, "");
+    if (path.startsWith("/category/")) renderCategoryPage(path.replace("/category/", ""));
+    else if (path.startsWith("/article/")) renderArticlePage(path.replace("/article/", ""));
+    else if (path === "/about") renderEditorialInfoPage("about");
+    else if (path === "/standards") renderEditorialInfoPage("standards");
+    else renderHomePage();
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  function renderSearchResults(q) {
+    const term = q.trim().toLowerCase();
+    const list = term ? ARTICLES.filter((a) => `${a.title} ${a.standfirst} ${a.category} ${a.author} ${a.content.join(" ")}`.toLowerCase().includes(term)) : ARTICLES.slice(0, 5);
+    els.searchStatus.textContent = term ? `${list.length} results for “${q.trim()}”` : `Search across ${ARTICLES.length} published dispatches.`;
+    els.searchResults.innerHTML = list.length ? list.map((item) => `
+      <a href="#/article/${escapeHtml(item.id)}" class="search-result-item">
+        <span class="kicker">${escapeHtml(item.category)}</span>
+        <h3>${escapeHtml(item.title)}</h3>
+        <p>${escapeHtml(item.standfirst)}</p>
+      </a>
+    `).join("") : `<p style="padding:1rem 0;">No matches found. Try <strong>Abuja</strong>, <strong>solar</strong>, or <strong>AfCFTA</strong>.</p>`;
+  }
+
+  els.openSearchBtn.addEventListener("click", () => { els.searchModal.hidden = false; els.searchInput.focus(); renderSearchResults(els.searchInput.value); });
+  els.closeSearchBtn.addEventListener("click", () => (els.searchModal.hidden = true));
+  els.searchBackdrop.addEventListener("click", () => (els.searchModal.hidden = true));
+  els.searchInput.addEventListener("input", (e) => renderSearchResults(e.target.value));
+  els.searchResults.addEventListener("click", (e) => { if (e.target.closest("a")) els.searchModal.hidden = true; });
+  els.mobileMenuToggle.addEventListener("click", () => els.mobileDrawer.classList.add("open"));
+  els.mobileMenuClose.addEventListener("click", () => els.mobileDrawer.classList.remove("open"));
+  els.mobileNavList.addEventListener("click", (e) => { if (e.target.closest("a")) els.mobileDrawer.classList.remove("open"); });
+
+  els.newsletterForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const email = els.newsletterEmail.value.trim();
+    const edition = els.newsletterForm.querySelector('input[name="edition"]:checked').value;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      els.newsletterFeedback.textContent = "Please enter a valid email address.";
+      els.newsletterFeedback.classList.add("error");
+      return;
+    }
+    els.newsletterFeedback.classList.remove("error");
+    els.newsletterFeedback.textContent = `Confirmed: ${email} is subscribed to The Arewa Briefing (${edition}).`;
+    els.newsletterForm.reset();
+  });
+
+  initBreakingTicker();
+  window.addEventListener("hashchange", handleRoute);
+  handleRoute();
+})();
