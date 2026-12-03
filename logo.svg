@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100" role="img" aria-label="AE Logo">
+  <defs>
+    <linearGradient id="aeDarkBottom" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#05170D" />
+      <stop offset="100%" stop-color="#0A2817" />
+    </linearGradient>
+  </defs>
+  <rect width="200" height="54" fill="#00863D" />
+  <rect y="54" width="200" height="46" fill="url(#aeDarkBottom)" />
+  <path fill="#FFFFFF" fill-rule="evenodd" d="M39 10H71V21H68L89 79H97V90H64V79H74.5L70 66H40.5L36 79H47V90H14V79H22L42 21H39ZM55 25L44 55H66Z" />
+  <path fill="#FFFFFF" d="M106 10H184V35H173L169 22H133V43H158L160 37H168V61H160L158 55H133V78H171L175 64H186V90H106V79H116V21H106Z" />
+</svg>
