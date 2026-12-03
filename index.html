@@ -6,10 +6,10 @@
   <title>AE | Arewa Edition — Independent Journalism on Nigeria, Africa &amp; World Affairs</title>
   <meta name="description" content="AE (Arewa Edition) is an independent digital newsroom covering Nigeria, Africa and international affairs." />
 
-  <!-- AE Logo Favicon -->
-  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <!-- Supplied Official AE Logo Favicon -->
+  <link rel="icon" type="image/png" href="assets/ae-logo.png" />
+  <link rel="apple-touch-icon" href="assets/ae-logo.png" />
 
-  <!-- Editorial Typography: Newsreader (Serif) & Inter (Sans-Serif) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
@@ -24,7 +24,7 @@
       <div class="edition-meta">
         <span>Thursday, December 3, 2026</span>
         <span aria-hidden="true">·</span>
-        <span>Abuja · Lagos · Nairobi · London</span>
+        <span>Independent Digital Newsroom</span>
       </div>
       <div class="edition-actions">
         <a href="#/category/ae-originals" class="edition-link">AE Originals</a>
@@ -34,7 +34,7 @@
     </div>
   </div>
 
-  <header class="site-header">
+  <header class="site-header" id="site-header">
     <div class="container masthead-row">
       <button class="icon-btn mobile-menu-btn" id="mobile-menu-toggle" aria-label="Open menu" aria-expanded="false">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -44,9 +44,9 @@
         </svg>
       </button>
 
-      <!-- Official AE Logo -->
+      <!-- Official Supplied Arewa Edition Logo -->
       <a href="#/" class="brand-lockup" aria-label="AE Arewa Edition Home">
-        <img src="logo.svg" alt="AE Logo" class="brand-logo-svg" width="92" height="46" />
+        <img src="assets/ae-logo.png" alt="AE — Arewa Edition" class="brand-logo-img" />
         <div class="brand-text">
           <span class="brand-name">Arewa Edition</span>
           <span class="brand-tagline">Nigeria · Africa · International Affairs</span>
@@ -54,28 +54,13 @@
       </a>
 
       <div class="masthead-controls">
-        <!-- Minimalist Header Social Icons -->
         <div class="header-social-links" aria-label="Official AE social media">
-          <a
-            href="https://x.com/arewaeditionx"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="header-social-link"
-            aria-label="Follow AE on X (@arewaeditionx)"
-            title="AE on X (@arewaeditionx)"
-          >
+          <a href="https://x.com/arewaeditionx" target="_blank" rel="noopener noreferrer" class="header-social-link" aria-label="Follow AE on X (@arewaeditionx)" title="AE on X (@arewaeditionx)">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
             </svg>
           </a>
-          <a
-            href="https://www.instagram.com/arewaedition/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="header-social-link"
-            aria-label="Follow AE on Instagram (@arewaedition)"
-            title="AE on Instagram (@arewaedition)"
-          >
+          <a href="https://www.instagram.com/arewaedition/" target="_blank" rel="noopener noreferrer" class="header-social-link" aria-label="Follow AE on Instagram (@arewaedition)" title="AE on Instagram (@arewaedition)">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="2" y="2" width="20" height="20" rx="5"></rect>
               <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
@@ -103,7 +88,10 @@
 
     <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
       <div class="mobile-drawer-header">
-        <span class="drawer-title">Sections</span>
+        <a href="#/" class="mobile-drawer-brand">
+          <img src="assets/ae-logo.png" alt="AE — Arewa Edition" class="mobile-drawer-logo" />
+          <span class="drawer-title">Arewa Edition</span>
+        </a>
         <button class="icon-btn" id="mobile-menu-close" aria-label="Close menu">✕</button>
       </div>
       <ul class="mobile-nav-list" id="mobile-nav-list"></ul>
@@ -126,7 +114,7 @@
     </div>
   </header>
 
-  <section class="breaking-ticker" aria-label="Breaking news">
+  <section class="breaking-ticker" id="breaking-ticker" aria-label="Breaking news">
     <div class="container ticker-inner">
       <div class="ticker-badge">
         <span class="live-dot" aria-hidden="true"></span>
@@ -149,7 +137,7 @@
       <div class="newsletter-box">
         <div class="newsletter-copy">
           <span class="kicker">The Arewa Briefing</span>
-          <h2 id="newsletter-heading">Essential morning intelligence from Abuja, Lagos and across the continent.</h2>
+          <h2 id="newsletter-heading">Essential morning intelligence on Nigeria, Africa and international affairs.</h2>
           <p>Read by diplomats, policymakers, executives and citizens across Nigeria and the diaspora. Delivered Monday to Friday at 06:30 WAT.</p>
         </div>
         <form class="newsletter-form" id="newsletter-form" novalidate>
@@ -160,7 +148,7 @@
           <div class="newsletter-input-group">
             <label for="newsletter-email" class="sr-only">Email address</label>
             <input type="email" id="newsletter-email" placeholder="name@organisation.com" required />
-            <button type="submit" class="btn-primary">Subscribe Free</button>
+            <button type="submit" class="btn-primary" id="newsletter-submit-btn">Subscribe Free</button>
           </div>
           <p class="newsletter-feedback" id="newsletter-feedback" role="status" aria-live="polite"></p>
         </form>
@@ -168,12 +156,12 @@
     </div>
   </section>
 
-  <footer class="site-footer">
+  <footer class="site-footer" id="site-footer">
     <div class="container">
       <div class="footer-top">
         <div>
           <a href="#/" class="footer-logo-link">
-            <img src="logo.svg" alt="AE Logo" width="84" height="42" class="footer-logo-img" />
+            <img src="assets/ae-logo.png" alt="AE — Arewa Edition" class="footer-logo-img" />
             <div>
               <strong class="footer-brand-title">AE · Arewa Edition</strong>
               <span class="footer-brand-sub">Independent Digital Newsroom</span>
@@ -181,26 +169,12 @@
           </a>
           <p class="footer-mission">Committed to rigorous, non-partisan reporting on Nigerian governance, African political economy, regional security, and global affairs.</p>
           <div class="social-links" aria-label="Official AE social media">
-            <a
-              href="https://x.com/arewaeditionx"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="social-link"
-              aria-label="Follow AE on X (@arewaeditionx)"
-              title="X (@arewaeditionx)"
-            >
+            <a href="https://x.com/arewaeditionx" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Follow AE on X (@arewaeditionx)" title="X (@arewaeditionx)">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
               </svg>
             </a>
-            <a
-              href="https://www.instagram.com/arewaedition/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="social-link"
-              aria-label="Follow AE on Instagram (@arewaedition)"
-              title="Instagram (@arewaedition)"
-            >
+            <a href="https://www.instagram.com/arewaedition/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Follow AE on Instagram (@arewaedition)" title="Instagram (@arewaedition)">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="2" y="2" width="20" height="20" rx="5"></rect>
                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
@@ -238,13 +212,14 @@
               <li><a href="#newsletter-section">The Arewa Briefing</a></li>
               <li><a href="https://x.com/arewaeditionx" target="_blank" rel="noopener noreferrer">X (@arewaeditionx)</a></li>
               <li><a href="https://www.instagram.com/arewaedition/" target="_blank" rel="noopener noreferrer">Instagram (@arewaedition)</a></li>
+              <li><a href="#/admin">Newsroom Admin</a></li>
             </ul>
           </div>
         </div>
       </div>
       <div class="footer-bottom">
         <p>&copy; 2026 AE (Arewa Edition). Independent Digital Media. All rights reserved.</p>
-        <p>Abuja · Kano · Lagos · London</p>
+        <p>Nigeria · Africa · International Affairs</p>
       </div>
     </div>
   </footer>
@@ -264,6 +239,10 @@
     </div>
   </div>
 
+  <!-- Supabase JS Client SDK (public anon usage only) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
   <script src="app.js"></script>
+  <script src="admin.js"></script>
 </body>
 </html>
